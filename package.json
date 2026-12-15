@@ -1,0 +1,18 @@
+{
+  "name": "@jmjlabs/app-video-chat",
+  "version": "1.0.0",
+  "description": "WebRTC peer-to-peer video conferencing & WebSocket signaling server built on Bun featuring RFC-style Perfect Negotiation glare resolution, multi-peer room isolation, media state sync, and a serverless BroadcastChannel loopback mesh.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}

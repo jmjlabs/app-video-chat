@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-video-chat | @jmjlabs WebRTC Mesh &amp; Perfect Negotiation Room</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-video-chat</h1>
+      </div>
+      <span class="mode-pill" id="transport-pill">Probing Signaling Transport...</span>
+    </header>
+
+    <section class="card join-bar">
+      <form id="join-form" class="join-form">
+        <input id="room-input" type="text" value="arch-sync" placeholder="Room ID (e.g. arch-sync)" required />
+        <input id="name-input" type="text" value="Engineer A" placeholder="Display Name" required />
+        <select id="media-source-select" aria-label="Media Source">
+          <option value="synthetic" selected>Synthetic Test Camera (Instant / Zero-Perm)</option>
+          <option value="webcam">Hardware Webcam + Mic</option>
+        </select>
+        <button type="submit" id="join-btn" class="btn-primary">Join Room</button>
+        <button type="button" id="loopback-btn" class="btn-outline">Spawn Loopback Peer B</button>
+        <button type="button" id="leave-btn" class="btn-danger" disabled>Leave</button>
+      </form>
+    </section>
+
+    <div class="room-layout">
+      <section class="card">
+        <div class="stage-header">
+          <div class="card-title" id="room-headline" style="margin:0">WEBRTC VIDEO MESH</div>
+          <div class="call-controls">
+            <button type="button" id="mute-audio-btn" class="btn-outline" disabled>Mic: On</button>
+            <button type="button" id="mute-video-btn" class="btn-outline" disabled>Cam: On</button>
+          </div>
+        </div>
+
+        <div id="video-grid" class="video-grid">
+          <div class="video-tile">
+            <video id="local-video" autoplay muted playsinline></video>
+            <div class="tile-badge" id="local-label">Local Preview (Idle)</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card chat-pane">
+        <div class="card-title">SIGNALING &amp; DATA-CHANNEL LOG</div>
+        <div id="chat-log" class="chat-log"></div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Send message to room..." disabled />
+          <button type="submit" id="chat-send-btn" class="btn-primary" disabled>Send</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+  <script type="module" src="./client.js"></script>
+</body>
+</html>
